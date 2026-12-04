@@ -62,6 +62,9 @@
   },
   "packageManager": "yarn@4.9.2",
   "resolutions": {
+    "@typescript-eslint/typescript-estree@npm:8.56.1/minimatch": "^11.0.10",
+    "fsevents/node-gyp": "patch:node-gyp@npm%3A13.1.0#./patches/node-gyp-tar-v8.patch",
+    "node-gyp/tar": "^8.1.2",
     "typescript": "^5.9.3"
   }
 }
