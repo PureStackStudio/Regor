@@ -812,10 +812,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@purestack/ts-minidom@npm:^1.1.25":
-  version: 1.1.32
-  resolution: "@purestack/ts-minidom@npm:1.1.32"
-  checksum: 10c0/001e3376989140869d29a532e2109db72dc2015f998157b592923ebca668874da34b40e7ea4352043f3f7d0122f0b8ba922e923f5855617b66e63354c8c4036c
+"@purestack/ts-minidom@npm:^1.1.37":
+  version: 1.1.37
+  resolution: "@purestack/ts-minidom@npm:1.1.37"
+  checksum: 10c0/6f92a4e00ffff17b86864ef2c4a5913dfdf45ba6811844787ac8639875074e3f4de2ccfa78c4053cc8c31f071c07b7e001f917be4ed88f51f789293bfbd57926
   languageName: node
   linkType: hard
 
@@ -1012,12 +1012,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^25.2.1":
-  version: 25.2.3
-  resolution: "@types/node@npm:25.2.3"
+"@types/node@npm:^26.6.11":
+  version: 26.6.11
+  resolution: "@types/node@npm:26.6.11"
   dependencies:
-    undici-types: "npm:~7.16.0"
-  checksum: 10c0/925833029ce0bb4a72c36f90b93287184d3511aeb0fa60a994ae94b5430c22f9be6693d67d210df79267cb54c6f6978caaefb149d99ab5f83af5827ba7cb9822
+    undici-types: "npm:~8.9.0"
+  checksum: 10c0/9771f1140557ee98f65de05fdc50a4da8d0e602bbbedf206b41f679f95fb52c9a39d854ad813dc3e4f1fb9a4c22f1b4d324607eb299670c515d3ab093701e815
   languageName: node
   linkType: hard
 
@@ -3171,9 +3171,9 @@ __metadata:
   resolution: "regor@workspace:."
   dependencies:
     "@eslint/js": "npm:^9.39.2"
-    "@purestack/ts-minidom": "npm:^1.1.25"
+    "@purestack/ts-minidom": "npm:^1.1.37"
     "@stylistic/eslint-plugin": "npm:^5.7.1"
-    "@types/node": "npm:^25.2.1"
+    "@types/node": "npm:^26.6.11"
     "@vitest/coverage-istanbul": "npm:3.2.3"
     dts-bundle-generator: "npm:^9.5.1"
     esbuild: "npm:^0.25.5"
@@ -3699,10 +3699,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici-types@npm:~7.16.0":
-  version: 7.16.0
-  resolution: "undici-types@npm:7.16.0"
-  checksum: 10c0/3033e2f2b5c9f1504bdc5934646cb54e37ecaca0f9249c983f7b1fc2e87c6d18399ebb05dc7fd5419e02b2e915f734d872a65da2e3eeed1813951c427d33cc9a
+"undici-types@npm:~8.9.0":
+  version: 8.9.0
+  resolution: "undici-types@npm:8.9.0"
+  checksum: 10c0/51c712c20c087368f62c6fc0f2bc49fa76bfe5dec28ff01584bb677ff29b0622569783c02d43e151143808c48c0503f804093bd2c491b10f2a830138034cb451
   languageName: node
   linkType: hard
 

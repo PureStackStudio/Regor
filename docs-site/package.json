@@ -18,7 +18,7 @@
     "regor": "latest"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0"
+    "@types/node": "^26.6.11"
   },
   "packageManager": "yarn@4.9.2"
 }
