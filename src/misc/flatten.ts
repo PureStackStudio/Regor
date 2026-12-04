@@ -4,10 +4,7 @@ import { unref } from '../reactivity/unref'
 
 export const flatten = <TValueType>(
   reference:
-    | TValueType
-    | Ref<TValueType>
-    | SRef<TValueType>
-    | ComputedRef<TValueType>,
+    TValueType | Ref<TValueType> | SRef<TValueType> | ComputedRef<TValueType>,
 ): Flat<TValueType> => {
   return flattenContent(unref(reference))
 }

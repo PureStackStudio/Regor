@@ -18,9 +18,7 @@ const mountModel = (
   const app = createApp({ ...context, value }, { element: root, template })
   cleanups.push(() => app.unbind())
   const control = root.querySelector('input, textarea, select') as
-    | HTMLInputElement
-    | HTMLTextAreaElement
-    | HTMLSelectElement
+    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
   return { app, control, value }
 }
 

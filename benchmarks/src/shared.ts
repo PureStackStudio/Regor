@@ -77,9 +77,7 @@ export const setButtonsDisabled = (disabled: boolean): void => {
   ]
   for (const id of ids) {
     const button = document.getElementById(id) as
-      | HTMLButtonElement
-      | HTMLInputElement
-      | null
+      HTMLButtonElement | HTMLInputElement | null
     if (button) button.disabled = disabled
   }
 }

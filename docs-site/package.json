@@ -9,13 +9,13 @@
     "deploy": "pgdeploy deploy --host https://regor.purestack.studio --package ./dist/web --allow-path 'pagefind/*,.ts-ssg/manifest.json' --skip-path '.purestack-output'"
   },
   "dependencies": {
-    "@purestack/ts-components": "latest",
-    "@purestack/ts-css": "latest",
-    "@purestack/ts-html": "latest",
-    "@purestack/ts-style": "latest",
-    "@purestack/ts-util": "latest",
-    "purestack": "latest",
-    "regor": "latest"
+    "@purestack/ts-components": "^1.1.37",
+    "@purestack/ts-css": "^1.1.37",
+    "@purestack/ts-html": "^1.1.37",
+    "@purestack/ts-style": "^1.1.37",
+    "@purestack/ts-util": "^1.1.37",
+    "purestack": "^1.1.37",
+    "regor": "^1.7.8"
   },
   "devDependencies": {
     "@types/node": "^26.6.11"

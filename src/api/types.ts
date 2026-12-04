@@ -41,9 +41,7 @@ export type AnyRef = BivariantAnyRefCall
 export type CompProp<TValueType> = Ref<TValueType> | SRef<TValueType>
 
 export type RefOrValue<TValueType> =
-  | Ref<TValueType>
-  | SRef<TValueType>
-  | TValueType
+  Ref<TValueType> | SRef<TValueType> | TValueType
 
 export type RefSetterValue<TValueType> =
   | RefContent<TValueType>

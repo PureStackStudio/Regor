@@ -307,7 +307,7 @@ export class ForBinder {
               --len
 
               if (newValueMountPosition > i + 1) {
-                for (let j = i; j < newValueMountPosition - 1 && j < len; ) {
+                for (let j = i; j < newValueMountPosition - 1 && j < len;) {
                   if (areEqual(mountList.__get(i).value, newValue)) break
                   ++j
                   remove(i)

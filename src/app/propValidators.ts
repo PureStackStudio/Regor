@@ -68,11 +68,11 @@ export type PropValidationSchemaFor<TProps extends object> = {
  */
 export type InferPropValidationSchema<TSchema extends Record<string, unknown>> =
   {
-    [TKey in keyof TSchema as TSchema[TKey] extends PropValidator<any>
-      ? TKey
-      : never]: TSchema[TKey] extends PropValidator<infer TValue>
-      ? TValue
-      : never
+    [
+      TKey in keyof TSchema as TSchema[TKey] extends PropValidator<any>
+        ? TKey
+        : never
+    ]: TSchema[TKey] extends PropValidator<infer TValue> ? TValue : never
   }
 
 /**

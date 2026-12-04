@@ -374,7 +374,7 @@ class RegorEval {
       isFunction(func) ? func(...spreadArgs(args)) : func
 
     const result = this.__transform(
-      ++depth,
+      depth + 1,
       context,
       evaluator,
       expr.callee,
@@ -422,7 +422,7 @@ class RegorEval {
     context?: Context,
   ): [] {
     return this.__transformLazy(
-      ++depth,
+      depth + 1,
       context,
       arrayEvaluator,
       ...expr.elements,
@@ -440,7 +440,7 @@ class RegorEval {
         Object.assign(obj, arg)
       })
     }
-    this.__transform(++depth, context, objEvaluator, ...expr.properties)
+    this.__transform(depth + 1, context, objEvaluator, ...expr.properties)
     return obj
   }
 
@@ -604,7 +604,7 @@ class RegorEval {
   ): any {
     const evaluator = (...values: any[]): any =>
       values.reduce(
-        (r: string, e: string, i) => (r += e + expr.quasis[i + 1].value.cooked),
+        (r: string, e: string, i) => r + e + expr.quasis[i + 1].value.cooked,
         expr.quasis[0].value.cooked,
       )
     return this.__transform(depth, context, evaluator, ...expr.expressions)

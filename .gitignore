@@ -19,3 +19,4 @@ docs-publish
 *.cpuprofile
 .perf/
 benchmarks/minidom/profiles/
+coverage/
