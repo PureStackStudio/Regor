@@ -12,7 +12,7 @@ import { warning, WarningType } from '../log/warnings'
 import { observe } from '../observer/observe'
 import { jsep } from './jsep/jsep'
 import { type ArrayExpression, type Expression } from './jsep/jsep-types'
-import { regorEval } from './regorEval'
+import { type BindingScope, regorEval, scopeUpdates } from './regorEval'
 
 const astCache: Record<string, ArrayExpression> = {}
 const isComponentMap = (value: unknown): value is Record<string, Component> =>
@@ -72,8 +72,11 @@ export class Parser {
     isLazyKey?: IsLazyKey,
     collectRefObj?: boolean,
     once?: boolean,
+    snapshotLocalScope?: boolean,
   ): ParseResult {
     let currentValues: unknown[] = []
+    const contexts: BindingScope[] = this.__contexts.slice()
+    let refresh: () => void
     const stopObserverList: StopObserving[] = []
     const subscribers = new Set<(values: unknown[]) => void>()
     const clearObservers = (): void => {
@@ -85,6 +88,7 @@ export class Parser {
     const unbinder = (): void => {
       clearObservers()
       subscribers.clear()
+      for (const ctx of contexts) ctx[scopeUpdates]?.delete(refresh)
     }
     const subscribe = (
       observer: (values: unknown[]) => void,
@@ -106,7 +110,6 @@ export class Parser {
     if (isNullOrWhitespace(expression)) return result
     const globalContext = this.__config.globalContext
     const refs: AnyRef[] = []
-    const uniqueRefs = new Set<AnyRef>()
     const evaluate = (
       expr: Expression,
       contexts: Record<string, unknown>[],
@@ -122,6 +125,7 @@ export class Parser {
           isLazyKey,
           context,
           collectRefObj,
+          collectRefs && !once ? refresh : undefined,
         )
         if (collectRefs && r.refs.length > 0) refs.push(...r.refs)
         return { value: r.value, refs: r.refs, ref: r.ref }
@@ -135,15 +139,19 @@ export class Parser {
         astCache[expression] ??
         (jsep('[' + expression + ']') as ArrayExpression)
       astCache[expression] = ast
-      const contexts = this.__contexts.slice()
+      // Keep the original local bindings when a directive adds its own target
+      // to result.context. Otherwise :item="item" reads its own prop on refresh.
+      if (snapshotLocalScope) contexts[0] = { ...contexts[0] }
       const elements = ast.elements
       const len = elements.length
+      // regorEval already deduplicates refs within each expression.
+      const uniqueRefs = len > 1 ? new Set<AnyRef>() : undefined
       const expressionRefs = new Array<AnyRef | undefined>(len)
       result.refs = expressionRefs
-      const refresh = (): void => {
+      refresh = (): void => {
         refs.length = 0
         if (!once) {
-          uniqueRefs.clear()
+          uniqueRefs?.clear()
           clearObservers()
         }
         const nextValues = new Array<unknown>(len)
@@ -160,8 +168,8 @@ export class Parser {
         }
         if (!once) {
           for (const r of refs) {
-            if (uniqueRefs.has(r)) continue
-            uniqueRefs.add(r)
+            if (uniqueRefs?.has(r)) continue
+            uniqueRefs?.add(r)
             stopObserverList.push(observe(r, refresh))
           }
         }

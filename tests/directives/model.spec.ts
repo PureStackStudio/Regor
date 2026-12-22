@@ -16,6 +16,39 @@ afterEach(() => {
   warningHandler.warning = originalWarning
 })
 
+test.each(['input', 'textarea'] as const)(
+  'r-model clears a required %s for nullish values',
+  (tag) => {
+    const root = document.createElement('div')
+    const field = document.createElement(tag)
+    field.setAttribute('required', '')
+    field.setAttribute('r-model', 'message')
+    field.value = 'prefilled'
+    root.appendChild(field)
+    // MiniDOM converts undefined to '' itself, so check the actual DOM write.
+    const write = vi.spyOn(field, 'value', 'set')
+    const message = sref<string | null | undefined>()
+    createApp({ message }, { element: root })
+
+    expect(write).toHaveBeenLastCalledWith('')
+    expect(field.value).toBe('')
+    expect(message()).toBeUndefined()
+
+    field.value = 'edited'
+    field.dispatchEvent(new Event('input'))
+    expect(message()).toBe('edited')
+    message(undefined)
+    expect(write).toHaveBeenLastCalledWith('')
+    expect(field.value).toBe('')
+
+    message('undefined')
+    expect(field.value).toBe('undefined')
+    message(null)
+    expect(write).toHaveBeenLastCalledWith('')
+    expect(field.value).toBe('')
+  },
+)
+
 test('r-model expression flag int converts input to integer', () => {
   const root = document.createElement('div')
   const count = ref(0)

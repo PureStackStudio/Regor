@@ -35,13 +35,31 @@ export class MountList {
   /**
    * @internal
    */
-  static __createItem(index: SRef<number>, value: unknown): MountListItem {
+  static __createItem(
+    index: SRef<number>,
+    value: unknown,
+    context?: Record<string, unknown>,
+  ): MountListItem {
     return {
       items: [],
       index,
       value,
+      context,
       order: -1,
     }
+  }
+
+  // A conditional or nested list can change the nodes between a row's
+  // boundaries. Snapshot the live range before moving or removing it.
+  static __getNodes({ items }: MountListItem): ChildNode[] {
+    if (items.length < 2) return items
+    const last = items[items.length - 1]
+    const nodes = [items[0]]
+    for (let node = items[0].nextSibling; node; node = node.nextSibling) {
+      nodes.push(node)
+      if (node === last) return nodes
+    }
+    return items
   }
 
   __push(item: MountListItem): void {

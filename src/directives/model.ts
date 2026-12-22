@@ -39,13 +39,8 @@ const updateDomElementValue = (el: HTMLElement, value: any): void => {
   } else if (isAnInput && isRadio(el)) {
     el.checked = looseEqual(value, getValue(el))
   } else if (isAnInput || isTextArea(el)) {
-    if (isNumberInput(el)) {
-      if (el.value !== value?.toString()) {
-        el.value = value
-      }
-    } else if (el.value !== value) {
-      el.value = value
-    }
+    const text = String(value ?? '')
+    if (el.value !== text) el.value = text
   } else if (isSelect(el)) {
     const options = el.options
     const len = options.length

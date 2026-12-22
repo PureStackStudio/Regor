@@ -10,6 +10,7 @@ import {
 } from '../common/common'
 import { isArray, isFunction, isNullOrUndefined } from '../common/is-what'
 import { warning, WarningType } from '../log/warnings'
+import { type BindingScope, scopeUpdates } from '../parser/regorEval'
 import { sref } from '../reactivity/sref'
 import { unref } from '../reactivity/unref'
 import { type Binder } from './Binder'
@@ -158,13 +159,18 @@ export class ForBinder {
       newValue: any,
       nextSibling: Node,
     ): MountListItem => {
-      const result = config.createContext(newValue, i)
-      const mountItem = MountList.__createItem(result.index, newValue)
+      const { ctx, index } = config.createContext(newValue, i)
+      if (keyExpression) ctx[scopeUpdates] = new Set()
+      const mountItem = MountList.__createItem(
+        index,
+        newValue,
+        keyExpression ? ctx : undefined,
+      )
       const renderInContext = (): void => {
         const insertParent =
           ((commentEnd.parentNode ??
             commentBegin.parentNode) as HTMLElement | null) ?? parent
-        let start = nextSibling.previousSibling as ChildNode
+        const start = nextSibling.previousSibling as ChildNode
         const childNodes: ChildNode[] = []
         // Perf improvement note: Do not try to create fragment to insert all nodes at once. It is not faster!
         for (let j = 0; j < nodes.length; ++j) {
@@ -174,31 +180,32 @@ export class ForBinder {
         }
         if (fastPath) fastPath.__bind(binder, childNodes)
         else bindChildNodes(binder, childNodes)
-        start = start.nextSibling as ChildNode
-        while (start !== nextSibling) {
-          mountItem.items.push(start)
-          start = start.nextSibling as ChildNode
-        }
+        const first = start.nextSibling as ChildNode
+        if (first === nextSibling) return
+        mountItem.items.push(first)
+        const last = nextSibling.previousSibling as ChildNode
+        if (last !== first) mountItem.items.push(last)
       }
       if (rowContexts) {
-        rowContexts[0] = result.ctx
+        rowContexts[0] = ctx
         parser.__scoped(rowContexts, renderInContext)
       } else {
         parser.__scoped(capturedContext, () => {
-          parser.__push(result.ctx)
+          parser.__push(ctx)
           renderInContext()
         })
       }
       return mountItem
     }
 
+    const removeMountItem = (item: MountListItem): void => {
+      for (const node of MountList.__getNodes(item)) removeNode(node)
+    }
+
     const replace = (i: number, newValue: any): void => {
-      const oldMountItems = mountList.__get(i).items
-      const nextSibling = oldMountItems[oldMountItems.length - 1]
-        .nextSibling as Element
-      for (const existingNode of oldMountItems) {
-        removeNode(existingNode)
-      }
+      const item = mountList.__get(i)
+      const nextSibling = item.items[item.items.length - 1].nextSibling as Node
+      removeMountItem(item)
       mountList.__replace(i, mountNewValue(i, newValue, nextSibling))
     }
 
@@ -207,9 +214,7 @@ export class ForBinder {
     }
 
     const remove = (i: number): void => {
-      for (const existingNode of mountList.__get(i).items) {
-        removeNode(existingNode)
-      }
+      removeMountItem(mountList.__get(i))
     }
 
     const updateIndexes = (s: number): void => {
@@ -241,13 +246,9 @@ export class ForBinder {
         newValues: iterableValues,
         getKey,
         isSameValue,
-        mountNewValue: (index, value, nextSibling) =>
-          mountNewValue(index, value, nextSibling),
-        removeMountItem: (item) => {
-          for (let k = 0; k < item.items.length; ++k) {
-            removeNode(item.items[k])
-          }
-        },
+        updateContext: config.updateContext,
+        mountNewValue,
+        removeMountItem,
         endAnchor: commentEnd,
       })
       if (patched) {
@@ -373,10 +374,8 @@ export class ForBinder {
         createContext: (
           value: any,
           i: number,
-        ) => {
-          ctx: any
-          index: SRef<number>
-        }
+        ) => { ctx: BindingScope; index: SRef<number> }
+        updateContext: (ctx: BindingScope, value: unknown) => void
       }
     | undefined {
     const matches = ForBinder.__forPathRegex.exec(forPath)
@@ -395,33 +394,38 @@ export class ForBinder {
     const list = matches[3]
     if (!list || keys.length === 0) return
     const hasDestructuring = /[{[]/.test(forPath)
+    const assignAliases = (ctx: BindingScope, value: any): void => {
+      if (!hasDestructuring && keys.length === 1) {
+        ctx[keys[0]] = value
+      } else {
+        const item = unref(value)
+        if (isArray(item)) {
+          let j = 0
+          for (const key of keys) ctx[key] = item[j++]
+        } else {
+          for (const key of keys) ctx[key] = item[key]
+        }
+      }
+    }
     return {
       list,
-      createContext: (value: any, i: number) => {
-        const ctx: any = {}
-        const unrefValue = unref(value)
-        if (!hasDestructuring && keys.length === 1) {
-          ctx[keys[0]] = value
-        } else if (isArray(unrefValue)) {
-          let j = 0
-          for (const k of keys) {
-            ctx[k] = unrefValue[j++]
-          }
-        } else {
-          for (const k of keys) {
-            ctx[k] = unrefValue[k]
-          }
+      createContext: (value, i) => {
+        const ctx: BindingScope = {}
+        assignAliases(ctx, value)
+        const indexRef = index ? sref(i) : noIndexRef
+        if (index)
+          ctx[index.startsWith('#') ? index.substring(1) : index] = indexRef
+        return { ctx, index: indexRef }
+      },
+      updateContext: (ctx, value) => {
+        // Keep plain aliases for ordinary reads and updates. Only replacement
+        // requires the row's bindings to re-evaluate and collect the new refs.
+        assignAliases(ctx, value)
+        const updates = ctx[scopeUpdates]
+        if (!updates) return
+        for (const update of [...updates]) {
+          if (updates.has(update)) update()
         }
-        const result: { ctx: any; index: SRef<number> } = {
-          ctx,
-          index: noIndexRef,
-        }
-        if (index) {
-          result.index = ctx[
-            index.startsWith('#') ? index.substring(1) : index
-          ] = sref(i)
-        }
-        return result
       },
     }
   }
@@ -436,6 +440,15 @@ export class ForBinder {
     if (!expression) return (v: any) => v
     if (expression.includes('.')) {
       const path = this.__compilePath(expression)
+      // Avoid two path walks for the common :key="item.id" form.
+      if (path.length === 2) {
+        const [prefix, key] = path
+        return (v: any) => {
+          const base = unref(v)
+          const nested = unref(unref(base?.[prefix])?.[key])
+          return nested === undefined ? unref(base?.[key]) : nested
+        }
+      }
       const fallbackPath = path.length > 1 ? path.slice(1) : undefined
       return (v: any) => {
         const base = unref(v)

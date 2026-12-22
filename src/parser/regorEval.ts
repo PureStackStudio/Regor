@@ -244,7 +244,12 @@ const applyAssigment = {
 const associateThis = (value: any, thisObj: any): any =>
   isFunction(value) ? value.bind(thisObj) : value
 
-type Context = Record<string, any>
+export const scopeUpdates = Symbol('scopeUpdates')
+export type BindingScope = Record<string, unknown> & {
+  [scopeUpdates]?: Set<() => void>
+}
+
+type Context = Record<string, any> & BindingScope
 
 /**
  * @internal
@@ -273,6 +278,8 @@ class RegorEval {
 
   __collectRefObj: boolean
 
+  __onScopeChange?: () => void
+
   constructor(
     contexts: Context[],
     globalContext?: Record<string, any>,
@@ -295,6 +302,11 @@ class RegorEval {
     return undefined
   }
 
+  __readScope(ctx: Context): Context {
+    if (this.__onScopeChange) ctx?.[scopeUpdates]?.add(this.__onScopeChange)
+    return ctx
+  }
+
   [ExpressionType.Identifier](
     expr: Identifier,
     _: number,
@@ -302,16 +314,19 @@ class RegorEval {
   ): any {
     const name = expr.name
     if (name === '$root') return this.__contexts[this.__contexts.length - 1]
-    if (name === '$parent') return this.__contexts[1]
-    if (name === '$ctx') return [...this.__contexts]
+    if (name === '$parent') return this.__readScope(this.__contexts[1])
+    if (name === '$ctx')
+      return this.__contexts.map((ctx) => this.__readScope(ctx))
     if (context && name in context) {
       this.__lastEvaluatedValueBeforeUnref = context[name]
       return associateThis(unref(context[name]), context)
     }
     for (const ctx of this.__contexts) {
       if (name in ctx) {
-        this.__lastEvaluatedValueBeforeUnref = ctx[name]
-        return associateThis(unref(ctx[name]), ctx)
+        this.__readScope(ctx)
+        const value = ctx[name]
+        this.__lastEvaluatedValueBeforeUnref = value
+        return associateThis(unref(value), ctx)
       }
     }
     const globalContext = this.__globalContext
@@ -326,7 +341,7 @@ class RegorEval {
     _depth: number,
     _context?: Context,
   ): any {
-    return this.__contexts[0]
+    return this.__readScope(this.__contexts[0])
   }
 
   [ExpressionType.Compound](
@@ -742,8 +757,20 @@ export const regorEval = (
   isLazyKey?: IsLazyKey,
   context?: any,
   collectRefObj?: boolean,
-): RegorEvalResult =>
-  new RegorEval(contexts, globalContext, isLazy, isLazyKey, collectRefObj).eval(
-    expr,
-    context,
+  onScopeChange?: () => void,
+): RegorEvalResult => {
+  const evaluator = new RegorEval(
+    contexts,
+    globalContext,
+    isLazy,
+    isLazyKey,
+    collectRefObj,
   )
+  evaluator.__onScopeChange = onScopeChange
+  try {
+    return evaluator.eval(expr, context)
+  } finally {
+    // Lazy expressions can outlive the binding that evaluated them.
+    evaluator.__onScopeChange = undefined
+  }
+}

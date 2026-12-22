@@ -44,6 +44,14 @@ test('for binder parse config supports destructuring and #index aliases', () => 
   expect(item.ctx.i()).toBe(3)
 })
 
+test('two-part list keys prefer nested properties before the alias fallback', () => {
+  const getKey = createBinder().__forBinder.__createKeyGetter('item.id')
+  expect(getKey(ref({ item: { id: 0 }, id: 1 }))).toBe(0)
+  expect(getKey(ref({ item: { id: null }, id: 1 }))).toBeNull()
+  expect(getKey(ref({ id: 1 }))).toBe(1)
+  expect(getKey({})).toBeUndefined()
+})
+
 test('for binder returns iterable range for number source and handles detached nodes', () => {
   const list = ref(3)
   const binder = createBinder({ list })

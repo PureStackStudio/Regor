@@ -1,6 +1,6 @@
 {
   "name": "regor",
-  "version": "1.7.8",
+  "version": "1.7.9",
   "description": "A reactive UI library for TypeScript and JavaScript. Connect state to HTML and SVG with direct DOM updates.",
   "author": "Ahmed Yasin Koculu",
   "license": "MIT",

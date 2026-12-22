@@ -3,6 +3,21 @@ import { expect, test, vi } from 'vitest'
 import { RegorConfig } from '../../src/app/RegorConfig'
 import { warningHandler } from '../../src/log/warnings'
 import { Parser } from '../../src/parser/Parser'
+import { sref } from '../../src/reactivity/sref'
+
+test.each(['n + n', 'n + n, n'])(
+  'parser subscribes once for repeated reads in %s',
+  (expression) => {
+    const n = sref(1)
+    const result = new Parser([{ n }], new RegorConfig()).__parse(expression)
+    const update = vi.fn()
+    result.subscribe(update)
+    n(2)
+    expect(update).toHaveBeenCalledTimes(1)
+    expect(result.value()[0]).toBe(4)
+    result.stop()
+  },
+)
 
 test('parser warns on eval errors and keeps parse result stable', () => {
   const parser = new Parser(

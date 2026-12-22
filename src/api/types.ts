@@ -502,8 +502,10 @@ export enum RefOperation {
  * @internal
  */
 export interface MountListItem {
+  /** First node and, for multi-node rows, the inclusive last node. */
   items: ChildNode[]
   value: unknown
+  context?: Record<string, unknown>
   index: SRef<number>
   order: number
 }

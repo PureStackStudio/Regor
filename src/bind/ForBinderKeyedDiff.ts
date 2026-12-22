@@ -1,4 +1,5 @@
 import { type MountListItem } from '../api/types'
+import { MountList } from './MountList'
 
 /**
  * Keyed r-for patcher used by ForBinder.
@@ -15,14 +16,14 @@ import { type MountListItem } from '../api/types'
  * - Keys must be defined and unique for full keyed mode.
  * - If keys are unusable (undefined / duplicates), returns `undefined` so
  *   caller can fallback to legacy non-keyed behavior.
- * - Reuse requires both key match and value identity match; same key with
- *   different value identity is remounted to keep bindings/reactivity correct.
+ * - A matching key keeps the mounted block. A new value refreshes its scope.
  */
 type PatchOptions = {
   oldItems: MountListItem[]
   newValues: unknown[]
   getKey: (value: unknown) => unknown
   isSameValue: (a: unknown, b: unknown) => boolean
+  updateContext?: (context: Record<string, unknown>, value: unknown) => void
   mountNewValue: (
     index: number,
     value: unknown,
@@ -33,10 +34,19 @@ type PatchOptions = {
 }
 
 const moveMountItemBefore = (item: MountListItem, anchor: Node): void => {
-  const parent = anchor.parentNode as Node | null
+  const parent = anchor.parentNode
   if (!parent) return
-  for (let i = 0; i < item.items.length; ++i) {
-    parent.insertBefore(item.items[i], anchor)
+  for (const node of MountList.__getNodes(item)) {
+    // An atomic move keeps focus and selection inside the row.
+    if ('moveBefore' in parent && typeof parent.moveBefore === 'function') {
+      parent.moveBefore(node, anchor)
+    } else {
+      const active = parent.ownerDocument?.activeElement
+      parent.insertBefore(node, anchor)
+      if (active instanceof HTMLElement && node.contains(active)) {
+        active.focus({ preventScroll: true })
+      }
+    }
   }
 }
 
@@ -93,6 +103,7 @@ export class ForBinderKeyedDiff {
       newValues,
       getKey,
       isSameValue,
+      updateContext,
       mountNewValue,
       removeMountItem,
       endAnchor,
@@ -110,6 +121,14 @@ export class ForBinderKeyedDiff {
     }
 
     const newMountItems = new Array<MountListItem>(newLen)
+    const reuse = (item: MountListItem, index: number): void => {
+      const value = newValues[index]
+      if (!isSameValue(item.value, value)) {
+        item.value = value
+        if (item.context) updateContext?.(item.context, value)
+      }
+      newMountItems[index] = item
+    }
     let i = 0
     let e1 = oldLen - 1
     let e2 = newLen - 1
@@ -117,18 +136,14 @@ export class ForBinderKeyedDiff {
     while (i <= e1 && i <= e2) {
       const oldItem = oldItems[i]
       if (getKey(oldItem.value) !== newKeys[i]) break
-      if (!isSameValue(oldItem.value, newValues[i])) break
-      oldItem.value = newValues[i]
-      newMountItems[i] = oldItem
+      reuse(oldItem, i)
       ++i
     }
 
     while (i <= e1 && i <= e2) {
       const oldItem = oldItems[e1]
       if (getKey(oldItem.value) !== newKeys[e2]) break
-      if (!isSameValue(oldItem.value, newValues[e2])) break
-      oldItem.value = newValues[e2]
-      newMountItems[e2] = oldItem
+      reuse(oldItem, e2)
       --e1
       --e2
     }
@@ -161,16 +176,12 @@ export class ForBinderKeyedDiff {
     for (let k = s1; k <= e1; ++k) {
       const oldItem = oldItems[k]
       const newIndex = keyToNewIndexMap.get(getKey(oldItem.value))
-      if (newIndex === undefined) {
+      // The previous list may have used the duplicate-key fallback.
+      if (newIndex === undefined || newMountItems[newIndex]) {
         removeMountItem(oldItem)
         continue
       }
-      if (!isSameValue(oldItem.value, newValues[newIndex])) {
-        removeMountItem(oldItem)
-        continue
-      }
-      oldItem.value = newValues[newIndex]
-      newMountItems[newIndex] = oldItem
+      reuse(oldItem, newIndex)
       newIndexToOldIndexMap[newIndex - s2] = k + 1
       if (newIndex >= maxNewIndexSoFar) maxNewIndexSoFar = newIndex
       else moved = true

@@ -14,6 +14,7 @@ import {
   isTemplate,
 } from '../common/common'
 import { isNullOrWhitespace } from '../common/is-what'
+import { singlePropDirective } from '../directives/single-prop'
 import { teleportDirective } from '../directives/teleport'
 // import { warning, WarningType } from '../log/warnings'
 import { type Parser } from '../parser/Parser'
@@ -262,6 +263,7 @@ export class Binder {
       config.isLazyKey,
       config.collectRefObj,
       config.once,
+      config === singlePropDirective,
     )
   }
 
