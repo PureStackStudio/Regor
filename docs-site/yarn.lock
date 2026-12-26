@@ -6,12 +6,12 @@ __metadata:
   cacheKey: 10c0
 
 "@11ty/gray-matter@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "@11ty/gray-matter@npm:3.0.0"
+  version: 3.1.1
+  resolution: "@11ty/gray-matter@npm:3.1.1"
   dependencies:
-    js-yaml: "npm:^5.2.2"
+    js-yaml: "npm:^5.5.1"
     section-matter: "npm:^1.0.0"
-  checksum: 10c0/f9f03dd1e17450cea2dd6331be0eae13e897ea1c9b5fd7b3bc802aafaf861f76c8f526d394242bb3a35a3184396e2793475ebd0557e4b6bcc16d54c327c27235
+  checksum: 10c0/ecb18d6ccc26a59a19718b70f3ef2fb1453b45097983db706c0a7fd5ddd615f520319cc2c72aa3756b49218b93722909bf982f2ce0321419ed367c2a66597704
   languageName: node
   linkType: hard
 
@@ -208,9 +208,9 @@ __metadata:
   linkType: hard
 
 "@jridgewell/resolve-uri@npm:^3.1.0":
-  version: 3.1.2
-  resolution: "@jridgewell/resolve-uri@npm:3.1.2"
-  checksum: 10c0/d502e6fb516b35032331406d4e962c21fe77cdf1cbdb49c6142bcbd9e30507094b18972778a6e27cbad756209cfe34b1a27729e6fa08a2eb92b33943f680cf1e
+  version: 3.1.3
+  resolution: "@jridgewell/resolve-uri@npm:3.1.3"
+  checksum: 10c0/b1c5b380e425337d6b9ede3174d88827966afd4cb2bcc80f6dfed16de2b199feb87e5fc8431d884a3aa878dfe422c6259241b2e5c8b13973f0c41f9b0ee4f467
   languageName: node
   linkType: hard
 
@@ -306,152 +306,152 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@purestack/ts-common@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-common@npm:1.1.38"
+"@purestack/ts-common@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-common@npm:1.1.39"
   dependencies:
-    "@purestack/ts-html": "npm:^1.1.38"
-    "@purestack/ts-style": "npm:^1.1.38"
-    "@purestack/ts-util": "npm:^1.1.38"
-  checksum: 10c0/cecf242ccda3db734b9555852b6048e376ba91521f6c6f35b51a17fd72255ddd491628125f1ec05bebf1b8365f3dc64f4374bc6de1c3c65c6f1b24eb43da8bb3
+    "@purestack/ts-html": "npm:^1.1.39"
+    "@purestack/ts-style": "npm:^1.1.39"
+    "@purestack/ts-util": "npm:^1.1.39"
+  checksum: 10c0/bed2791ae79a512c39001fb0d37da6853dc8e1d114bdc9c20ea9678f39966b463d3fb777628a1c3a9820f17338ef448b737ed273e01d3e7abf3de392e040205f
   languageName: node
   linkType: hard
 
-"@purestack/ts-components@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-components@npm:1.1.38"
+"@purestack/ts-components@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-components@npm:1.1.39"
   dependencies:
-    "@purestack/ts-common": "npm:^1.1.38"
-    "@purestack/ts-css": "npm:^1.1.38"
-    "@purestack/ts-page-scripts": "npm:^1.1.38"
-    "@purestack/ts-style": "npm:^1.1.38"
-    "@purestack/ts-svg-icons": "npm:^1.1.38"
-    "@purestack/ts-util": "npm:^1.1.38"
-    regor: "npm:^1.7.6"
-  checksum: 10c0/7cb1657e3c1ecc63bcdaf4e5273f85273faae049a1622cb09720170a626d8af46a707a9953f2321389f75377dae92cbc176c3d16015151c58bb7da6793890249
+    "@purestack/ts-common": "npm:^1.1.39"
+    "@purestack/ts-css": "npm:^1.1.39"
+    "@purestack/ts-page-scripts": "npm:^1.1.39"
+    "@purestack/ts-style": "npm:^1.1.39"
+    "@purestack/ts-svg-icons": "npm:^1.1.39"
+    "@purestack/ts-util": "npm:^1.1.39"
+    regor: "npm:latest"
+  checksum: 10c0/82529e7bab601573fb683b1d62b340cafdea1e7c235a357e425519fab7ade37dc2c968a310b84a2aea95e84f2f6fcca66cca98c357b63a927d1356f0ca70fd4a
   languageName: node
   linkType: hard
 
-"@purestack/ts-css@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-css@npm:1.1.38"
+"@purestack/ts-css@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-css@npm:1.1.39"
   dependencies:
-    "@purestack/ts-util": "npm:^1.1.38"
+    "@purestack/ts-util": "npm:^1.1.39"
     prettier: "npm:^3.9.10"
-  checksum: 10c0/c3fc7039af224b574a7cf303558cf41385fa00fe623a1eb2d2a9036b87313abf84211b6c149389f5473b81b6ed8d43afbac5c9c0da6b79f395563e20b3edcf17
+  checksum: 10c0/8a256d9f3d6a16f82f2c9f370439da4e8642b4ccedcab4c30aa11f46c2b3cf6de843bd612982bfb71d1fcab2bc29a44260e8dee6712d3798cc5521959b9436ca
   languageName: node
   linkType: hard
 
-"@purestack/ts-format@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-format@npm:1.1.38"
+"@purestack/ts-format@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-format@npm:1.1.39"
   dependencies:
     prettier: "npm:^3.9.10"
     typescript-parser: "npm:typescript@6.0.3"
-  checksum: 10c0/609f5b18497a2cd15c244eca509af996f377554c13f7bd6b2b78b8a3e654923a57e5d87103a27d05184dfc9936cf1b6e52b5ad940677e0c05bda157ba56e6deb
+  checksum: 10c0/d6f3ce656979745ab0eb911c351631e33d8803a16aa7d59ed6eff00f25faa9cd4ce65b48d2720bcefcda42fb8ae6aec22ea8dff725ed13bdecf7ea778a04bd63
   languageName: node
   linkType: hard
 
-"@purestack/ts-highlight@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-highlight@npm:1.1.38"
+"@purestack/ts-highlight@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-highlight@npm:1.1.39"
   dependencies:
-    "@purestack/ts-common": "npm:^1.1.38"
-    "@purestack/ts-util-node": "npm:^1.1.38"
+    "@purestack/ts-common": "npm:^1.1.39"
+    "@purestack/ts-util-node": "npm:^1.1.39"
     highlight.js: "npm:^11.11.1"
     shiki: "npm:^3.22.0"
-  checksum: 10c0/b4a600c4432eab6a69f7a0da44fb01fc3f951360df6afe82423feb4b856515d15f38d4a819b583263c487e4451e07e816b244422dda0e1619087672669399edd
+  checksum: 10c0/54c61fa0be8b3658ba766c54bb4209f95be4c30fdff4d73cdc15276e9bac63ee1c44f72166b76e953df36a2070919776bd4fb09e42ed1631ea88b98791ced636
   languageName: node
   linkType: hard
 
-"@purestack/ts-html@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-html@npm:1.1.38"
+"@purestack/ts-html@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-html@npm:1.1.39"
   dependencies:
-    "@purestack/ts-util": "npm:^1.1.38"
+    "@purestack/ts-util": "npm:^1.1.39"
     prettier: "npm:^3.9.10"
-  checksum: 10c0/75dcd757815cc3eb2b9b11b33c7a67f0ff2763ddfce1e38ad19859201a86bf9b55dda7479f21b8b9663f8054c60e3340ee291935660a7435a6490c8d63ae1396
+  checksum: 10c0/c30e40a4d92558cea4ececf3593c38f19eb15ea3d26ccf3fa03cdb8bb566adf5370a2010416fa4c2954b389d161d78d190953a57b74ec1b28a1af4148b00797e
   languageName: node
   linkType: hard
 
-"@purestack/ts-minidom@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-minidom@npm:1.1.38"
-  checksum: 10c0/4bef52dcde906d99afeed1e74874a354fea131c88d0ba66b0d75ba11a1fd2953af8407b4ad5312068c2a1666b7c218258d21b62abcb0eb605aa065e64f55e129
+"@purestack/ts-minidom@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-minidom@npm:1.1.39"
+  checksum: 10c0/6742aeff8f109674ca76f2eb866d8178880b77e514fc389e8797eaa750d4c30a69e6d9f3fb145d491d757504f72fcd764629325e8fecdec93efbc66ce7548f99
   languageName: node
   linkType: hard
 
-"@purestack/ts-page-scripts@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-page-scripts@npm:1.1.38"
+"@purestack/ts-page-scripts@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-page-scripts@npm:1.1.39"
   dependencies:
-    "@purestack/ts-common": "npm:^1.1.38"
-    "@purestack/ts-html": "npm:^1.1.38"
-    "@purestack/ts-svg-icons": "npm:^1.1.38"
-  checksum: 10c0/6b880b7c83a7180199245a2967e84ed8a6b95c7ec5d1c2b3b3f407385868728dd6c5f3afe7ffa7e96f3c81b089549a2bda2565f6ebf0b079acdf25aaf1e996fe
+    "@purestack/ts-common": "npm:^1.1.39"
+    "@purestack/ts-html": "npm:^1.1.39"
+    "@purestack/ts-svg-icons": "npm:^1.1.39"
+  checksum: 10c0/0c9b9cc14c88aa83207fde7ed844d89620d173a51272f24b7951bbaf096fc8402e4eeec5c39f5fd90fed334832a1c922509dc260cbb8dad5fea7a1210e7267b7
   languageName: node
   linkType: hard
 
-"@purestack/ts-pagefind@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-pagefind@npm:1.1.38"
+"@purestack/ts-pagefind@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-pagefind@npm:1.1.39"
   dependencies:
-    "@purestack/ts-common": "npm:^1.1.38"
-    "@purestack/ts-util": "npm:^1.1.38"
+    "@purestack/ts-common": "npm:^1.1.39"
+    "@purestack/ts-util": "npm:^1.1.39"
     logpot: "npm:^1.0.7"
     pagefind: "npm:^1.4.0"
-  checksum: 10c0/b1ce065bbfd893eae81d7d89333e4b95fad787bf8f643249e81f345f9a5195699df9192d90655f7d7729eb806b655cfd53de669666fedad69669eb2714b3b989
+  checksum: 10c0/eb66a70c220445c8efebed6f1fee70a930fc7de2a2962ceed883a65c5163a5ba985db1890398a0309979fdad19c765b039646879854627eb20a8ee88aa1630d7
   languageName: node
   linkType: hard
 
-"@purestack/ts-render@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-render@npm:1.1.38"
+"@purestack/ts-render@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-render@npm:1.1.39"
   dependencies:
-    "@purestack/ts-common": "npm:^1.1.38"
-    "@purestack/ts-minidom": "npm:^1.1.38"
-    "@purestack/ts-util": "npm:^1.1.38"
-    regor: "npm:^1.7.6"
-  checksum: 10c0/506f9f04870424926789f98f29ec0f03380cb4c23f3d4aef26bd63f472eb3803d2f5af118cda6db9d65f7cb888875185fbdad51114bd51346e68e02df08e7415
+    "@purestack/ts-common": "npm:^1.1.39"
+    "@purestack/ts-minidom": "npm:^1.1.39"
+    "@purestack/ts-util": "npm:^1.1.39"
+    regor: "npm:latest"
+  checksum: 10c0/d68ce5a705abff52d4ed25216ac762ce2b3de1402e3872d40828ed369750284547b1806e9a7c9a5df3944fd4deb04358ed689cc204a2774d7289f5af14e29665
   languageName: node
   linkType: hard
 
-"@purestack/ts-seo@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-seo@npm:1.1.38"
+"@purestack/ts-seo@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-seo@npm:1.1.39"
   dependencies:
-    "@purestack/ts-common": "npm:^1.1.38"
-    "@purestack/ts-html": "npm:^1.1.38"
-    "@purestack/ts-util": "npm:^1.1.38"
-  checksum: 10c0/cf9170d555b0260fbb29897757272a4cdbf534cdc2569c62046a3005c6b43e2f24bbf4842399f0afec9dcd0bbfa592543d39d809f792f7f5af5f6d44de6ea819
+    "@purestack/ts-common": "npm:^1.1.39"
+    "@purestack/ts-html": "npm:^1.1.39"
+    "@purestack/ts-util": "npm:^1.1.39"
+  checksum: 10c0/cd9e2016d63bc04c550046cbf14f06ec91e23b73660a35ee98f9d58dd395512ec8bc4bb8228edbe53e50089bab2f63ee3acf91fa9457452535b6e11fa413feaf
   languageName: node
   linkType: hard
 
-"@purestack/ts-ssg@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-ssg@npm:1.1.38"
+"@purestack/ts-ssg@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-ssg@npm:1.1.39"
   dependencies:
     "@11ty/gray-matter": "npm:^3.0.0"
-    "@purestack/ts-common": "npm:^1.1.38"
-    "@purestack/ts-components": "npm:^1.1.38"
-    "@purestack/ts-highlight": "npm:^1.1.38"
-    "@purestack/ts-html": "npm:^1.1.38"
-    "@purestack/ts-minidom": "npm:^1.1.38"
-    "@purestack/ts-page-scripts": "npm:^1.1.38"
-    "@purestack/ts-pagefind": "npm:^1.1.38"
-    "@purestack/ts-render": "npm:^1.1.38"
-    "@purestack/ts-seo": "npm:^1.1.38"
-    "@purestack/ts-style": "npm:^1.1.38"
-    "@purestack/ts-theme": "npm:^1.1.38"
-    "@purestack/ts-util": "npm:^1.1.38"
-    "@purestack/ts-util-node": "npm:^1.1.38"
+    "@purestack/ts-common": "npm:^1.1.39"
+    "@purestack/ts-components": "npm:^1.1.39"
+    "@purestack/ts-highlight": "npm:^1.1.39"
+    "@purestack/ts-html": "npm:^1.1.39"
+    "@purestack/ts-minidom": "npm:^1.1.39"
+    "@purestack/ts-page-scripts": "npm:^1.1.39"
+    "@purestack/ts-pagefind": "npm:^1.1.39"
+    "@purestack/ts-render": "npm:^1.1.39"
+    "@purestack/ts-seo": "npm:^1.1.39"
+    "@purestack/ts-style": "npm:^1.1.39"
+    "@purestack/ts-theme": "npm:^1.1.39"
+    "@purestack/ts-util": "npm:^1.1.39"
+    "@purestack/ts-util-node": "npm:^1.1.39"
     esbuild: "npm:^0.28.0"
     hast-util-from-html: "npm:^2.0.3"
     hast-util-to-html: "npm:^9.0.5"
     html-minifier-next: "npm:^9.1.3"
     logpot: "npm:^1.0.7"
     mdast-util-to-hast: "npm:^13.2.1"
-    regor: "npm:^1.7.6"
+    regor: "npm:latest"
     rehype-raw: "npm:^7.0.0"
     rehype-stringify: "npm:^10.0.1"
     remark-gfm: "npm:^4.0.1"
@@ -460,58 +460,58 @@ __metadata:
     unified: "npm:^11.0.5"
   bin:
     ts-ssg: dist/cli.mjs
-  checksum: 10c0/425556dbc685d68f79852628d5c7fd1105c50f13536c4e9267db32f6d188507f8e83fad1b17032f454309f1fd8f97d7cd58b1c23b019b5b81a0932042c99d2da
+  checksum: 10c0/69108ccfadcac8008443b845448379b287c3a88c0ca7d63abed83609c3a88cd7b9a55093d974927b34a63f5e45a3bc5a5e5fd87d3d5c8ce09d164d6cb91b5455
   languageName: node
   linkType: hard
 
-"@purestack/ts-style@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-style@npm:1.1.38"
+"@purestack/ts-style@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-style@npm:1.1.39"
   dependencies:
-    "@purestack/ts-css": "npm:^1.1.38"
-    "@purestack/ts-util": "npm:^1.1.38"
-  checksum: 10c0/832d4664645e81129f4d3e528b66e1437abcac20ba4e90a712b7ed4f751c067b2de1ea4fdab20d9be9601fce26da32b687dfc2744406825683922f6b4e67d9a0
+    "@purestack/ts-css": "npm:^1.1.39"
+    "@purestack/ts-util": "npm:^1.1.39"
+  checksum: 10c0/3a4f62851d099c162f0d8ea919edf3727d4de776e4265644f61035ec2367401c8347f4659c0af48f4ab1134a02432b5f732d24b9a3b15f4edd067f3784813693
   languageName: node
   linkType: hard
 
-"@purestack/ts-svg-icons@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-svg-icons@npm:1.1.38"
-  checksum: 10c0/2ee78645c95f128b91cd6003b8ab87893e8ec6907797bc088b8a0361814a879d0388c9d2c461700c4775061f040edfa696a67918fa4c24b066a1f5550eac9c42
+"@purestack/ts-svg-icons@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-svg-icons@npm:1.1.39"
+  checksum: 10c0/8f460c16551a3a2030c1726f252f292a699a919fbe996307fae80f89b1aa400e2dcd7281aec1866e556980d44c319b6531beeb62c37a65ba80a07685c3497f18
   languageName: node
   linkType: hard
 
-"@purestack/ts-theme@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-theme@npm:1.1.38"
+"@purestack/ts-theme@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-theme@npm:1.1.39"
   dependencies:
-    "@purestack/ts-common": "npm:^1.1.38"
-    "@purestack/ts-html": "npm:^1.1.38"
-    "@purestack/ts-page-scripts": "npm:^1.1.38"
-    "@purestack/ts-style": "npm:^1.1.38"
-    "@purestack/ts-svg-icons": "npm:^1.1.38"
-    "@purestack/ts-util-node": "npm:^1.1.38"
+    "@purestack/ts-common": "npm:^1.1.39"
+    "@purestack/ts-html": "npm:^1.1.39"
+    "@purestack/ts-page-scripts": "npm:^1.1.39"
+    "@purestack/ts-style": "npm:^1.1.39"
+    "@purestack/ts-svg-icons": "npm:^1.1.39"
+    "@purestack/ts-util-node": "npm:^1.1.39"
     "@types/hast": "npm:^3.0.4"
     highlight.js: "npm:^11.11.1"
     logpot: "npm:^1.0.7"
-  checksum: 10c0/3f5efef73f5289c3e2c13694c982ca98a5b0714e408ad0dc7e80c88b47fce994dee4687947201dfe255e81c0ae464273fc4dfcab487968d3ba04350803b7d509
+  checksum: 10c0/4a4b99ca6874e233c7da557d3e310d97c03b5b87cc8cbc592b57f64090dc94b7ea9c57b8118f61864d56945b30ccaca5a04a48e567fb341ef0254f147550d932
   languageName: node
   linkType: hard
 
-"@purestack/ts-util-node@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-util-node@npm:1.1.38"
+"@purestack/ts-util-node@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-util-node@npm:1.1.39"
   dependencies:
-    "@purestack/ts-util": "npm:^1.1.38"
+    "@purestack/ts-util": "npm:^1.1.39"
     proper-lockfile: "npm:^4.1.2"
-  checksum: 10c0/91fed2f3c6ce3478f65f41843909423be883172e40a2b1e47684edc42f264aeb7945cec8e78d7d6f8262748fd13bb74db0dbf04aa862ea97e5bfde8058dc9309
+  checksum: 10c0/06c5cb00d9a8259c831f1c9659b4addc606534875d96542baab0d75a619a591a9df8732ce7fcd5d8fef86cac11f095f71d05fe62000853458f42d7a0699b7445
   languageName: node
   linkType: hard
 
-"@purestack/ts-util@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "@purestack/ts-util@npm:1.1.38"
-  checksum: 10c0/f938dbcb1ab1196f81de91af33e220a35baedd50521269595a5ce56e51662277dda3278228b5097dba425631ab6bfc66713c96f0cf68731d01288db290e5037d
+"@purestack/ts-util@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "@purestack/ts-util@npm:1.1.39"
+  checksum: 10c0/b4dc2e8fa033c4ef171049bb269ee884e4daecb8700330c80d99d4906fc59e703210460d2ad46b1f9a1bf05299b49815b5f8dbc9400cdb7583e441a38aa51d20
   languageName: node
   linkType: hard
 
@@ -577,9 +577,9 @@ __metadata:
   linkType: hard
 
 "@shikijs/vscode-textmate@npm:^10.0.2":
-  version: 10.0.2
-  resolution: "@shikijs/vscode-textmate@npm:10.0.2"
-  checksum: 10c0/36b682d691088ec244de292dc8f91b808f95c89466af421cf84cbab92230f03c8348649c14b3251991b10ce632b0c715e416e992dd5f28ff3221dc2693fd9462
+  version: 10.1.0
+  resolution: "@shikijs/vscode-textmate@npm:10.1.0"
+  checksum: 10c0/a8ae5abac1c675fdeeb6f699637e87fcf227d8d94b93a3ed6d6041b19aaa0b6851b6d5530a35742654de57eb8c2963d03532886f0a136da10c137992a7c2c27c
   languageName: node
   linkType: hard
 
@@ -634,9 +634,9 @@ __metadata:
   linkType: hard
 
 "@ungap/structured-clone@npm:^1.0.0":
-  version: 1.4.0
-  resolution: "@ungap/structured-clone@npm:1.4.0"
-  checksum: 10c0/be74a389850d02901c836c07f10c1070d7604dab4070ba3c4b77c91665b90b4175d9f186189a02a399cf054fc051d3251418238564a4491d0164969e05c802a2
+  version: 1.4.1
+  resolution: "@ungap/structured-clone@npm:1.4.1"
+  checksum: 10c0/e75785cb041167840f348ac7b386b37a231333f030299d79cc5d5cb653846d50fe751c2ecb6951bd6d9e9aab80b9de11079b27c2a1561879b73148f589d33c1e
   languageName: node
   linkType: hard
 
@@ -650,9 +650,9 @@ __metadata:
   linkType: hard
 
 "argparse@npm:^3.0.3":
-  version: 3.0.4
-  resolution: "argparse@npm:3.0.4"
-  checksum: 10c0/845346e39e677b46f8558cece7c8dad1f7045f8b86af33356d8565b26a16940bf770a14a51d6da40ce76554a141e0e95b514d055d1da17a2f1b42df7d523fa0f
+  version: 3.0.5
+  resolution: "argparse@npm:3.0.5"
+  checksum: 10c0/8f2b05d17ebe7e8a45efdc95153ff34934945dc69d095e02af71670f8adcfd820f48a3dbb7512529c8a3e0abcf53b3373d4f4cfa9234a8b14aa7935770bba27d
   languageName: node
   linkType: hard
 
@@ -663,10 +663,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"boolbase@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "boolbase@npm:1.0.0"
-  checksum: 10c0/e4b53deb4f2b85c52be0e21a273f2045c7b6a6ea002b0e139c744cb6f95e9ec044439a52883b0d74dedd1ff3da55ed140cfdddfed7fb0cccbed373de5dce1bcf
+"boolbase@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "boolbase@npm:2.0.0"
+  checksum: 10c0/08b2e79d3368fc7592cf3edb0a070a7288ece00ee2c5378f63c11dbf98c3a35386b65c368bd584a9e689c450070d2dae154df7ac42e9e8f64c6853507abcb8c4
   languageName: node
   linkType: hard
 
@@ -733,16 +733,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"css-select@npm:^6.0.0":
-  version: 6.0.0
-  resolution: "css-select@npm:6.0.0"
+"css-select@npm:^7.0.0":
+  version: 7.0.0
+  resolution: "css-select@npm:7.0.0"
   dependencies:
-    boolbase: "npm:^1.0.0"
-    css-what: "npm:^7.0.0"
-    domhandler: "npm:^5.0.3"
-    domutils: "npm:^3.2.2"
-    nth-check: "npm:^2.1.1"
-  checksum: 10c0/2f63e954b8a9475f25ea3ff23d20c556a99e464113e7dff53711bc63e5b579f17ebc82fe49d6443aa65f656e25f97e2b32b9e8143181fe22758536730b6999ca
+    boolbase: "npm:^2.0.0"
+    css-what: "npm:^8.0.0"
+    domhandler: "npm:^6.0.1"
+    domutils: "npm:^4.0.2"
+    nth-check: "npm:^3.0.1"
+  checksum: 10c0/cf485fc635d05d1a5443984cc1c1ff079ba221fe53a7bdd7aca31813d4d5c818ce441e2fbb0043f36d7caa94eb409c22c9defd5900502a985698ede2e4e9dfa4
   languageName: node
   linkType: hard
 
@@ -766,7 +766,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"css-what@npm:^8.1.0":
+"css-what@npm:^8.0.0, css-what@npm:^8.1.0":
   version: 8.1.0
   resolution: "css-what@npm:8.1.0"
   checksum: 10c0/f80793a21b45e94df6f917b94d952d937b7a3d5ae1eabdf9d1bfaa3b0b41e3d0e4c1c2fd21e367bf96b955d5411eba6169c36cf12f63032b9b112e51f27cf20b
@@ -826,48 +826,41 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dom-serializer@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "dom-serializer@npm:2.0.0"
+"dom-serializer@npm:^3.2.0":
+  version: 3.2.0
+  resolution: "dom-serializer@npm:3.2.0"
   dependencies:
-    domelementtype: "npm:^2.3.0"
-    domhandler: "npm:^5.0.2"
-    entities: "npm:^4.2.0"
-  checksum: 10c0/d5ae2b7110ca3746b3643d3ef60ef823f5f078667baf530cec096433f1627ec4b6fa8c072f09d079d7cda915fd2c7bc1b7b935681e9b09e591e1e15f4040b8e2
+    domelementtype: "npm:^3.0.0"
+    domhandler: "npm:^6.0.0"
+    entities: "npm:^9.0.0"
+  checksum: 10c0/d89848a87798b7fa8040b1df1115a63a8f88ea59a06b476fa9eaf187240d11a44fff3400a5a65e33ae463e485af632037bf82f1aa3c78997992ef1ae52b56eb1
   languageName: node
   linkType: hard
 
-"domelementtype@npm:^2.3.0":
-  version: 2.3.0
-  resolution: "domelementtype@npm:2.3.0"
-  checksum: 10c0/686f5a9ef0fff078c1412c05db73a0dce096190036f33e400a07e2a4518e9f56b1e324f5c576a0a747ef0e75b5d985c040b0d51945ce780c0dd3c625a18cd8c9
+"domelementtype@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "domelementtype@npm:3.0.0"
+  checksum: 10c0/26e8ef992769c4f9bce941eb0cff7ce2ba3f1b3bf77710bb4b029055030625892e83da326cc36b1e444cf3bfdea7d1954791ee2227746387465da9929d16d954
   languageName: node
   linkType: hard
 
-"domhandler@npm:^5.0.2, domhandler@npm:^5.0.3":
-  version: 5.0.3
-  resolution: "domhandler@npm:5.0.3"
+"domhandler@npm:^6.0.0, domhandler@npm:^6.0.1":
+  version: 6.0.1
+  resolution: "domhandler@npm:6.0.1"
   dependencies:
-    domelementtype: "npm:^2.3.0"
-  checksum: 10c0/bba1e5932b3e196ad6862286d76adc89a0dbf0c773e5ced1eb01f9af930c50093a084eff14b8de5ea60b895c56a04d5de8bbc4930c5543d029091916770b2d2a
+    domelementtype: "npm:^3.0.0"
+  checksum: 10c0/8655204dd9612b55813d5880e3e87e134d6dfb2de4bd80f342b3c97f41b167576a8c66c0449c2423999953aedfcda290f7be253a6f9bf71e815afa85f939d44e
   languageName: node
   linkType: hard
 
-"domutils@npm:^3.2.2":
-  version: 3.2.2
-  resolution: "domutils@npm:3.2.2"
+"domutils@npm:^4.0.2":
+  version: 4.1.2
+  resolution: "domutils@npm:4.1.2"
   dependencies:
-    dom-serializer: "npm:^2.0.0"
-    domelementtype: "npm:^2.3.0"
-    domhandler: "npm:^5.0.3"
-  checksum: 10c0/47938f473b987ea71cd59e59626eb8666d3aa8feba5266e45527f3b636c7883cca7e582d901531961f742c519d7514636b7973353b648762b2e3bedbf235fada
-  languageName: node
-  linkType: hard
-
-"entities@npm:^4.2.0":
-  version: 4.5.0
-  resolution: "entities@npm:4.5.0"
-  checksum: 10c0/5b039739f7621f5d1ad996715e53d964035f75ad3b9a4d38c6b3804bb226e282ffeae2443624d8fdd9c47d8e926ae9ac009c54671243f0c3294c26af7cc85250
+    dom-serializer: "npm:^3.2.0"
+    domelementtype: "npm:^3.0.0"
+    domhandler: "npm:^6.0.0"
+  checksum: 10c0/7b4cb177e54fccb128a0569e3c3161b981cc62fe561ffe9abce4726611ff282ba6c49491e8be417a6a3de9e655c2bbbecf9315267e52ca06c7527b9ac0d12aae
   languageName: node
   linkType: hard
 
@@ -1162,14 +1155,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-yaml@npm:^5.2.2":
-  version: 5.6.0
-  resolution: "js-yaml@npm:5.6.0"
+"js-yaml@npm:^5.5.1":
+  version: 5.6.1
+  resolution: "js-yaml@npm:5.6.1"
   dependencies:
     argparse: "npm:^3.0.3"
   bin:
     js-yaml: bin/js-yaml.mjs
-  checksum: 10c0/ce17a1209c69bdba8725dda4e9a2067eba89461dda23ed24cdfec7dab968b39e5fe1610c5d3cf2ab28588a2c93744ca270bbeb6f50dc618f076e5bd10c94e7fd
+  checksum: 10c0/6b73683797aa43b6cc2aacbf6ab1fb1e3e59d9731ebf83d516921ccb2c5b05f19d4ccd296be8b2d3a70d517182cf68acb69a995bc1925cdf284442b16da36fc9
   languageName: node
   linkType: hard
 
@@ -1851,12 +1844,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nth-check@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "nth-check@npm:2.1.1"
+"nth-check@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "nth-check@npm:3.0.1"
   dependencies:
-    boolbase: "npm:^1.0.0"
-  checksum: 10c0/5fee7ff309727763689cfad844d979aedd2204a817fbaaf0e1603794a7c20db28548d7b024692f953557df6ce4a0ee4ae46cd8ebd9b36cfb300b9226b567c479
+    boolbase: "npm:^2.0.0"
+  checksum: 10c0/392479224b596b8fb1a2f6378d2a3401aa26577c3f7619b07409fc7d95dbfbe224458920a4ab5ce75c43b468fc7e0f60424fda950aec8159353687eb5c508f9a
   languageName: node
   linkType: hard
 
@@ -1953,20 +1946,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"purestack@npm:^1.1.38":
-  version: 1.1.38
-  resolution: "purestack@npm:1.1.38"
+"purestack@npm:^1.1.39":
+  version: 1.1.39
+  resolution: "purestack@npm:1.1.39"
   dependencies:
-    "@purestack/ts-components": "npm:^1.1.38"
-    "@purestack/ts-format": "npm:^1.1.38"
-    "@purestack/ts-ssg": "npm:^1.1.38"
-    "@purestack/ts-style": "npm:^1.1.38"
-    "@purestack/ts-svg-icons": "npm:^1.1.38"
-    regor: "npm:^1.7.6"
+    "@purestack/ts-components": "npm:^1.1.39"
+    "@purestack/ts-format": "npm:^1.1.39"
+    "@purestack/ts-ssg": "npm:^1.1.39"
+    "@purestack/ts-style": "npm:^1.1.39"
+    "@purestack/ts-svg-icons": "npm:^1.1.39"
+    regor: "npm:latest"
     tar: "npm:^8.0.5"
   bin:
     purestack: dist/cli.mjs
-  checksum: 10c0/1e22df755b847f086a90419b78df4fc8eb857b3c0fa21312d93be812c707f94d94a3dad3cc9eb64896593f7b66ea4daa65df4e89c7b6545626ca7691af5e9d8a
+  checksum: 10c0/cc1ab14e02968215f0130c1129e5f9aca017683f0c7221797a11be37b1d17e29955cceb79b6b0b683800f13649da86246fb8280f0f64370f33ba19a65e1c3e9b
   languageName: node
   linkType: hard
 
@@ -1999,21 +1992,21 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "regor-doc-site@workspace:."
   dependencies:
-    "@purestack/ts-components": "npm:^1.1.38"
-    "@purestack/ts-css": "npm:^1.1.38"
-    "@purestack/ts-html": "npm:^1.1.38"
-    "@purestack/ts-style": "npm:^1.1.38"
-    "@purestack/ts-util": "npm:^1.1.38"
+    "@purestack/ts-components": "npm:^1.1.39"
+    "@purestack/ts-css": "npm:^1.1.39"
+    "@purestack/ts-html": "npm:^1.1.39"
+    "@purestack/ts-style": "npm:^1.1.39"
+    "@purestack/ts-util": "npm:^1.1.39"
     "@types/node": "npm:^26.6.12"
-    purestack: "npm:^1.1.38"
-    regor: "npm:^1.7.8"
+    purestack: "npm:^1.1.39"
+    regor: "npm:^1.7.9"
   languageName: unknown
   linkType: soft
 
-"regor@npm:^1.7.6, regor@npm:^1.7.8":
-  version: 1.7.8
-  resolution: "regor@npm:1.7.8"
-  checksum: 10c0/9b41a18e45148bd5aa5555d77b5fc653f16cf46588b48c1a8626b4793159b4f6b9e0204c27c260047f0d2ab4bc69604c043bfa6cff058ac5624806a65e7995fc
+"regor@npm:^1.7.9, regor@npm:latest":
+  version: 1.7.9
+  resolution: "regor@npm:1.7.9"
+  checksum: 10c0/4550062b48df9f313cd38760d1de99c2bfac40388cdc962e32f7226ae0955bc5965d5b0e463af8a172a6492533af88e35babe2f53e5bc4cc2c8ff6ce099843ee
   languageName: node
   linkType: hard
 
@@ -2195,9 +2188,9 @@ __metadata:
   linkType: hard
 
 "tar@npm:^8.0.5":
-  version: 8.1.9
-  resolution: "tar@npm:8.1.9"
-  checksum: 10c0/93e9b51c1bf6ad6ab62b230a5684b173b018f5f89f17d2bc9859871145b0e1e2bc41a326be3e71777e91de490fe95507e70876cd18bfa983e622852312e193f3
+  version: 8.2.1
+  resolution: "tar@npm:8.2.1"
+  checksum: 10c0/05d4f131464f5c969c9112a1a659b229196fe0db67ca718eba94b240270654edc1b634ad2d4ba3c2cb82b18edee924f2db1e51675f411fe9549deee98f7b601a
   languageName: node
   linkType: hard
 
